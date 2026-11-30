@@ -8,12 +8,12 @@ class TarefaCreate(BaseModel):
     titulo: str = Field(
         min_length=1,
     )
-    descricao: str
+    descricao: str = ""
     prioridade: Literal[
         "alta",
         "media",
         "baixa"
-    ] | None = None
+    ] = "media"
     categoria_id: int | None = None
     data_prazo: date | None = None
 
