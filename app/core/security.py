@@ -14,8 +14,8 @@ def criar_access_token(
     to_encode = data.copy()
 
     expire = (
-        datetime.now(UTC)
-        + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
+            datetime.now(UTC)
+            + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
     )
 
     to_encode.update({"exp": expire})
