@@ -12,18 +12,25 @@ from app.routers.auth_route import router as auth_router
 from app.routers.categoria_route import router as categoria_router
 from app.database import SessionLocal
 from app.services.categoria_service import (criar_categorias_padrao)
-
+import os
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
 
+origens_permitidas = [
+    "http://127.0.0.1:5500",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+]
+
+origem_frontend = os.getenv("FRONTEND_URL")
+
+if origem_frontend:
+    origens_permitidas.append(origem_frontend)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://127.0.0.1:5500",
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
+    allow_origins=origens_permitidas,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
