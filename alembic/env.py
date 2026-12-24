@@ -5,6 +5,7 @@ from app.database import Base, engine
 from app.models.user_model import Usuario
 from app.models.tarefa_model import Tarefa
 from app.models.categoria_model import Categoria
+from app.core.config import settings
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -39,7 +40,7 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = config.get_main_option("sqlalchemy.url")
+    url = settings.DATABASE_URL
     context.configure(
         url=url,
         target_metadata=target_metadata,
